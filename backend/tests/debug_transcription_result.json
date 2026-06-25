@@ -1,0 +1,190 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "transcription_id": "trans_ce0ebf3f682c",
+    "file_id": "file_9dd1eb5ed0fb",
+    "status": "completed",
+    "progress": 0,
+    "job_id": "job_b3527ebd132b",
+    "created_at": "2026-05-08T16:04:31",
+    "updated_at": "2026-05-08T16:04:42",
+    "segments": [
+      {
+        "segment_id": "seg_6529f14daebd",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 0.29,
+        "time_end": 5.67,
+        "text": "好现在我们11月份的会议就开始了好吧",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_c0ad541478a6",
+        "speaker_label": "speaker_2",
+        "speaker_name": "未知说话人_2",
+        "matched_voiceprint_id": null,
+        "time_start": 5.67,
+        "time_end": 15.05,
+        "text": "刚才大家把10月份的计划工作完成情况大体的汇报了一下反正秦总因为前面正好有点忙",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_998a5fa54757",
+        "speaker_label": "speaker_2",
+        "speaker_name": "未知说话人_2",
+        "matched_voiceprint_id": null,
+        "time_start": 15.18,
+        "time_end": 21.3,
+        "text": "所以等会他会听录音那么现在所以接下来就关键的是我想想我们这次的重点是11月的计划",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_334adc434bb7",
+        "speaker_label": "speaker_2",
+        "speaker_name": "未知说话人_2",
+        "matched_voiceprint_id": null,
+        "time_start": 21.59,
+        "time_end": 33.15,
+        "text": "大家简单的先汇报一下然后反正汇报的过程当中秦总有什么问题的及时的沟通然后我们最后秦总再提一些对我们现在的整个一个公司的",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_ea1b758feab4",
+        "speaker_label": "speaker_2",
+        "speaker_name": "未知说话人_2",
+        "matched_voiceprint_id": null,
+        "time_start": 33.47,
+        "time_end": 38.55,
+        "text": "全体员工的一些要求或者说对整个一个项目推进的要求或者想法好吧",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_84189371488c",
+        "speaker_label": "speaker_2",
+        "speaker_name": "未知说话人_2",
+        "matched_voiceprint_id": null,
+        "time_start": 38.55,
+        "time_end": 41.2,
+        "text": "现在请严勇你先讲",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_65af95517825",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 41.2,
+        "time_end": 48.11,
+        "text": "好的行我共享一下屏幕可以看到是吧",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_cd85afcfa054",
+        "speaker_label": "speaker_2",
+        "speaker_name": "未知说话人_2",
+        "matched_voiceprint_id": null,
+        "time_start": 48.11,
+        "time_end": 49.72,
+        "text": "听错了",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_fed98702ee5a",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 49.72,
+        "time_end": 54.08,
+        "text": "然后这个是10月11月份的计划",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_5cc9e0a38337",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 55.1,
+        "time_end": 65.46,
+        "text": "第一个是本地知识库问答系统就这块的话的主要这个地方应该是张彩云来负责",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_da0a3276bd18",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 70.83,
+        "time_end": 80.48,
+        "text": "然后等他休假完了之后这块的话这块到时候我也去配合他一起把这块的这两个点再去落实一下",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_13242f8ca16e",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 81.41,
+        "time_end": 88.93,
+        "text": "然后另外的话这块东西的话不是这个月要到武船院那边去部署到时候让他们先试用",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_3c3c2cf4369e",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 88.93,
+        "time_end": 95.54,
+        "text": "试用是试用但是这两点的话我觉得作为产品从产品的角度来说还是要去做这个事的",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_60fd7ace7a67",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 97.0,
+        "time_end": 111.71,
+        "text": "第二个是人脸识别系统就这块的话是把灵犀的视频流已经接入了这块的话这个月的核心的任务相当于是把人脸识别的准确度然后包括那么多摄像头",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_c82fd5b5a68b",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 111.89,
+        "time_end": 123.6,
+        "text": "识别的性能包括它的同步的情况就这一块的话做一些优化人脸识别系统这块的情况然后问数系统",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_88d393b7427a",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 123.91,
+        "time_end": 129.66,
+        "text": "然后按照之前他们说的10月份的情况是10月份他们能完成70%然后",
+        "confidence": 0.9
+      },
+      {
+        "segment_id": "seg_c86fac6f4e37",
+        "speaker_label": "speaker_1",
+        "speaker_name": "秦佳军（主持人）",
+        "matched_voiceprint_id": "vp_49ea07fc8aa0",
+        "time_start": 129.66,
+        "time_end": 129.91,
+        "text": "",
+        "confidence": 0.9
+      }
+    ],
+    "full_text": "秦佳军（主持人）：好现在我们11月份的会议就开始了好吧\n未知说话人_2：刚才大家把10月份的计划工作完成情况大体的汇报了一下反正秦总因为前面正好有点忙所以等会他会听录音那么现在所以接下来就关键的是我想想我们这次的重点是11月的计划大家简单的先汇报一下然后反正汇报的过程当中秦总有什么问题的及时的沟通然后我们最后秦总再提一些对我们现在的整个一个公司的全体员工的一些要求或者说对整个一个项目推进的要求或者想法好吧现在请严勇你先讲\n秦佳军（主持人）：好的行我共享一下屏幕可以看到是吧\n未知说话人_2：听错了\n秦佳军（主持人）：然后这个是10月11月份的计划第一个是本地知识库问答系统就这块的话的主要这个地方应该是张彩云来负责然后等他休假完了之后这块的话这块到时候我也去配合他一起把这块的这两个点再去落实一下然后另外的话这块东西的话不是这个月要到武船院那边去部署到时候让他们先试用试用是试用但是这两点的话我觉得作为产品从产品的角度来说还是要去做这个事的第二个是人脸识别系统就这块的话是把灵犀的视频流已经接入了这块的话这个月的核心的任务相当于是把人脸识别的准确度然后包括那么多摄像头识别的性能包括它的同步的情况就这一块的话做一些优化人脸识别系统这块的情况然后问数系统然后按照之前他们说的10月份的情况是10月份他们能完成70%然后",
+    "duration_seconds": null,
+    "completed_at": "2026-05-08T16:04:43"
+  },
+  "timestamp": "2026-05-08T16:04:50.492603+08:00",
+  "request_id": "56e798c2-6bba-4218-90c9-849490648203"
+}

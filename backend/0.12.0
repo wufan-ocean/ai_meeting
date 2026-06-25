@@ -1,0 +1,5 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: soundfile in C:\Users\fuxin\.conda\envs\meetinghub\Lib\site-packages (0.13.1)
+Requirement already satisfied: cffi>=1.0 in C:\Users\fuxin\.conda\envs\meetinghub\Lib\site-packages (from soundfile) (2.0.0)
+Requirement already satisfied: numpy in C:\Users\fuxin\.conda\envs\meetinghub\Lib\site-packages (from soundfile) (2.4.6)
+Requirement already satisfied: pycparser in C:\Users\fuxin\.conda\envs\meetinghub\Lib\site-packages (from cffi>=1.0->soundfile) (3.0)

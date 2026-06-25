@@ -1,0 +1,25 @@
+{
+  "name": "meeting-assistant-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@rollup/rollup-win32-x64-msvc": "^4.60.3",
+    "axios": "^1.16.0",
+    "element-plus": "^2.14.0",
+    "lodash-es": "^4.18.1",
+    "lucide-vue-next": "^0.36.0",
+    "marked": "^12.0.2",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.34",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "vite": "^5.4.21"
+  }
+}

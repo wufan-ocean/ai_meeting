@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>声纹注册</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            background: #e3f2fd;
+            min-height: 100vh;
+            padding: 10px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #5c9ded;
+            color: #fff;
+            padding: 12px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 10px 16px;
+        }
+        
+        .register-section {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 6px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 8px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            outline: none;
+        }
+        
+        .form-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+        
+        .login-btn, .logout-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(52,152,219,0.4);
+            margin-bottom: 12px;
+        }
+        
+        .logout-btn {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            box-shadow: 0 4px 15px rgba(149,165,166,0.4);
+        }
+        
+        .login-btn:active, .logout-btn:active {
+            transform: translateY(2px);
+        }
+        
+        .record-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .record-hint {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            background: #fff;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .record-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .record-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(39,174,96,0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .record-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .record-btn.recording {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .record-btn .icon {
+            font-size: 24px;
+        }
+        
+        .record-timer {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .record-status {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            min-height: 16px;
+        }
+        
+        .record-status.error {
+            color: #e74c3c;
+        }
+        
+        .record-status.success {
+            color: #27ae60;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(52,152,219,0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(52,152,219,0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            text-align: center;
+        }
+        
+        .toast.show {
+            opacity: 1;
+        }
+        
+        .user-info {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .user-info .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #3498db;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 12px;
+        }
+        
+        .user-info .name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .user-info .role {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+            
+            .container {
+                border-radius: 0;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>声纹注册</h1>
+        </div>
+        
+        <div class="content">
+            <!-- 注册区域 -->
+            <div class="register-section active" id="registerSection">
+                <div class="form-group">
+                    <label for="invitationCode">邀请码 *</label>
+                    <input type="text" id="invitationCode" placeholder="请输入邀请码" maxlength="32">
+                </div>
+                
+                <div class="form-group">
+                    <label for="speakerName">姓名 *</label>
+                    <input type="text" id="speakerName" placeholder="请输入您的姓名" maxlength="20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="speakerLabel">工号 *</label>
+                    <input type="text" id="speakerLabel" placeholder="请输入您的工号" maxlength="50">
+                </div>
+                
+                <div class="record-section">
+                    <div class="record-hint">
+                        请朗读：床前明月光，疑是地上霜，举头望明月，低头思故乡。(确保朗读12——50秒)
+                    </div>
+                    
+                    <div class="record-btn-wrapper">
+                        <button class="record-btn" id="recordBtn" onclick="toggleRecording()">
+                            <span class="icon">🎤</span>
+                            <span id="recordBtnText">录音</span>
+                        </button>
+                    </div>
+                    
+                    <div class="record-timer" id="recordTimer">00:00</div>
+                    <div class="record-status" id="recordStatus">点击按钮开始录音</div>
+                </div>
+                
+                <button class="submit-btn" id="submitBtn" onclick="submitVoiceprint()" disabled>
+                    提交声纹注册
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================
+        // API服务器地址
+        // ============================================
+        const API_BASE = window.location.origin;
+        const BACKEND_URL = 'https://zp-tech.top/aimeetingapi';
+        
+        let mediaRecorder = null;
+        let audioStream = null;
+        let recordChunks = [];
+        let recordStartTime = 0;
+        let recordTimerInterval = null;
+        let recordedBlob = null;
+        let isRecording = false;
+        
+        function audioBufferToWav(buffer) {
+            const numChannels = 1;
+            const sampleRate = buffer.sampleRate;
+            const format = 1;
+            const bitDepth = 16;
+            
+            const bytesPerSample = bitDepth / 8;
+            const blockAlign = numChannels * bytesPerSample;
+            
+            const dataLength = buffer.length * blockAlign;
+            const bufferLength = 44 + dataLength;
+            
+            const arrayBuffer = new ArrayBuffer(bufferLength);
+            const view = new DataView(arrayBuffer);
+            
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+            
+            writeString(0, 'RIFF');
+            view.setUint32(4, bufferLength - 8, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, format, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * blockAlign, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitDepth, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataLength, true);
+            
+            const channelData = buffer.getChannelData(0);
+            let offset = 44;
+            for (let i = 0; i < buffer.length; i++) {
+                const sample = Math.max(-1, Math.min(1, channelData[i]));
+                view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+                offset += 2;
+            }
+            
+            return new Blob([arrayBuffer], { type: 'audio/wav' });
+        }
+        
+        function resampleBuffer(audioBuffer, targetSampleRate) {
+            const channelCount = 1;
+            const targetLength = Math.round(audioBuffer.length * targetSampleRate / audioBuffer.sampleRate);
+            const targetBuffer = new AudioBuffer({
+                length: targetLength,
+                numberOfChannels: channelCount,
+                sampleRate: targetSampleRate
+            });
+            
+            const targetData = targetBuffer.getChannelData(0);
+            const ratio = audioBuffer.length / targetLength;
+            
+            for (let i = 0; i < targetLength; i++) {
+                const srcIndex = i * ratio;
+                const leftIndex = Math.floor(srcIndex);
+                const rightIndex = Math.min(leftIndex + 1, audioBuffer.length - 1);
+                const fraction = srcIndex - leftIndex;
+                
+                let sample = 0;
+                for (let channel = 0; channel < audioBuffer.numberOfChannels; channel++) {
+                    const channelData = audioBuffer.getChannelData(channel);
+                    sample += channelData[leftIndex] * (1 - fraction) + channelData[rightIndex] * fraction;
+                }
+                targetData[i] = sample / audioBuffer.numberOfChannels;
+            }
+            
+            return targetBuffer;
+        }
+        
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            if (type === 'error') {
+                toast.style.background = 'rgba(231,76,60,0.9)';
+            } else if (type === 'success') {
+                toast.style.background = 'rgba(39,174,96,0.95)';
+            } else {
+                toast.style.background = 'rgba(0,0,0,0.8)';
+            }
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - recordStartTime) / 1000);
+            const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0');
+            const seconds = String(elapsed % 60).padStart(2, '0');
+            document.getElementById('recordTimer').textContent = `${minutes}:${seconds}`;
+        }
+        
+        async function startRecording() {
+            try {
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordChunks = [];
+                recordedBlob = null;
+                
+                const options = {};
+                if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+                    options.mimeType = 'audio/webm;codecs=opus';
+                } else if (MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')) {
+                    options.mimeType = 'audio/ogg;codecs=opus';
+                }
+                
+                mediaRecorder = new MediaRecorder(audioStream, options);
+                
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) {
+                        recordChunks.push(e.data);
+                    }
+                };
+                
+                mediaRecorder.onstop = () => {
+                    recordedBlob = new Blob(recordChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    const duration = Math.floor((Date.now() - recordStartTime) / 1000);
+                    
+                    if (duration < 12) {
+                        document.getElementById('recordStatus').textContent = `录音时长 ${duration} 秒，建议录制 12-20 秒以获得更好的效果`;
+                        document.getElementById('recordStatus').className = 'record-status error';
+                    } else if (duration > 20) {
+                        document.getElementById('recordStatus').textContent = `录音时长 ${duration} 秒，超出推荐范围，但可继续提交`;
+                        document.getElementById('recordStatus').className = 'record-status';
+                    } else {
+                        document.getElementById('recordStatus').textContent = `录音完成，时长 ${duration} 秒，可以提交`;
+                        document.getElementById('recordStatus').className = 'record-status success';
+                    }
+                    
+                    document.getElementById('submitBtn').disabled = false;
+                };
+                
+                mediaRecorder.start();
+                recordStartTime = Date.now();
+                isRecording = true;
+                
+                const recordBtn = document.getElementById('recordBtn');
+                recordBtn.classList.add('recording');
+                document.getElementById('recordBtnText').textContent = '停止';
+                document.getElementById('recordStatus').textContent = '录音中...';
+                document.getElementById('recordStatus').className = 'record-status';
+                
+                recordTimerInterval = setInterval(updateTimer, 200);
+                
+            } catch (err) {
+                console.error('录音失败:', err);
+                showToast('无法访问麦克风，请检查权限设置', 'error');
+            }
+        }
+        
+        function stopRecording() {
+            if (!mediaRecorder || !isRecording) return;
+            
+            clearInterval(recordTimerInterval);
+            isRecording = false;
+            
+            if (mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            
+            if (audioStream) {
+                audioStream.getTracks().forEach(track => track.stop());
+            }
+            
+            const recordBtn = document.getElementById('recordBtn');
+            recordBtn.classList.remove('recording');
+            document.getElementById('recordBtnText').textContent = '录音';
+        }
+        
+        function toggleRecording() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+        
+        async function submitVoiceprint() {
+            const invitationCode = document.getElementById('invitationCode').value.trim();
+            const speakerName = document.getElementById('speakerName').value.trim();
+            const speakerLabel = document.getElementById('speakerLabel').value.trim();
+            
+            if (!invitationCode) {
+                showToast('请输入邀请码', 'error');
+                document.getElementById('invitationCode').focus();
+                return;
+            }
+            
+            if (!speakerName) {
+                showToast('请输入姓名', 'error');
+                document.getElementById('speakerName').focus();
+                return;
+            }
+            
+            if (!speakerLabel) {
+                showToast('请输入工号', 'error');
+                document.getElementById('speakerLabel').focus();
+                return;
+            }
+            
+            if (!recordedBlob) {
+                showToast('请先完成录音', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中...';
+            
+            try {
+                showToast('正在转换音频格式...');
+                
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const arrayBuffer = await recordedBlob.arrayBuffer();
+                const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+                
+                const targetSampleRate = 16000;
+                const resampledBuffer = resampleBuffer(audioBuffer, targetSampleRate);
+                const wavBlob = audioBufferToWav(resampledBuffer);
+                const audioFile = new File([wavBlob], `voiceprint_${Date.now()}.wav`, { type: 'audio/wav' });
+                
+                console.log('转换后的文件格式:', audioFile.type, '大小:', audioFile.size);
+                
+                const formData = new FormData();
+                formData.append('invitation_code', invitationCode);
+                formData.append('file', audioFile);
+                formData.append('meeting_title', `声纹注册_${speakerName}`);
+                formData.append('description', `声纹注册用户: ${speakerName}`);
+                
+                showToast('正在上传音频...');
+                
+                const uploadData = await new Promise((resolve, reject) => {
+                    const xhr = new XMLHttpRequest();
+                    
+                    xhr.upload.addEventListener('progress', (event) => {
+                        if (event.lengthComputable) {
+                            const percent = Math.round((event.loaded / event.total) * 100);
+                            console.log(`上传进度: ${percent}%`);
+                        }
+                    });
+                    
+                    xhr.addEventListener('load', () => {
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            try {
+                                const response = JSON.parse(xhr.responseText);
+                                resolve(response);
+                            } catch (e) {
+                                reject(new Error('解析响应失败'));
+                            }
+                        } else {
+                            reject(new Error(`上传失败: ${xhr.status} ${xhr.statusText}`));
+                        }
+                    });
+                    
+                    xhr.addEventListener('error', () => {
+                        reject(new Error('网络错误'));
+                    });
+                    
+                    xhr.open('POST', `${BACKEND_URL}/api/v1/files/audio/invite`);
+                    xhr.timeout = 600000;
+                    xhr.send(formData);
+                });
+                
+                console.log('上传响应:', uploadData);
+                
+                if (uploadData.code !== 200 || !uploadData.data?.file_id) {
+                    throw new Error(uploadData.message || '音频上传失败');
+                }
+                
+                const fileId = uploadData.data.file_id;
+                showToast('音频上传成功，正在注册声纹...');
+                
+                const queryParams = new URLSearchParams({
+                    invitation_code: invitationCode,
+                    file_id: fileId,
+                    speaker_name: speakerName,
+                    speaker_label: speakerLabel
+                });
+                
+                const vpResponse = await fetch(`${BACKEND_URL}/api/v1/voiceprints/invite?${queryParams}`, {
+                    method: 'POST'
+                });
+                
+                console.log('声纹注册请求URL:', `${BACKEND_URL}/api/v1/voiceprints/invite?${queryParams}`);
+                console.log('声纹注册响应状态:', vpResponse.status);
+                
+                const vpData = await vpResponse.json();
+                console.log('声纹注册响应:', vpData);
+                
+                if (vpData.code === 200) {
+                    showToast(`${speakerName} 声纹注册成功！标识符：${speakerLabel}`);
+                    
+                    document.getElementById('invitationCode').value = '';
+                    document.getElementById('speakerName').value = '';
+                    document.getElementById('speakerLabel').value = '';
+                    document.getElementById('recordTimer').textContent = '00:00';
+                    document.getElementById('recordStatus').textContent = '点击按钮开始录音';
+                    document.getElementById('recordStatus').className = 'record-status';
+                    recordedBlob = null;
+                    recordChunks = [];
+                } else {
+                    let errorMsg = vpData.message || '声纹注册失败';
+                    if (vpData.detail) {
+                        errorMsg = typeof vpData.detail === 'string' ? vpData.detail : JSON.stringify(vpData.detail);
+                    }
+                    throw new Error(errorMsg);
+                }
+            } catch (err) {
+                console.error('提交失败:', err);
+                showToast(`${speakerName} 注册失败：${err.message}`, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '提交声纹注册';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('您的浏览器不支持录音功能', 'error');
+                document.getElementById('recordBtn').disabled = true;
+            }
+        });
+    </script>
+</body>
+</html>

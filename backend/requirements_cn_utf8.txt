@@ -1,0 +1,58 @@
+# 安装命令: pip install -r requirements_cn.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+#
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.12
+
+# Database
+sqlalchemy==2.0.35
+pymysql==1.1.1
+cryptography==43.0.1
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Config
+python-dotenv==1.0.1
+pydantic-settings==2.5.2
+
+# HTTP client
+httpx==0.27.2
+
+# Async task
+celery==5.4.0
+redis==5.0.8
+
+# LLM
+anthropic==0.38.0
+openai==1.54.0
+zhipuai>=2.1.5
+
+# File processing
+python-magic==0.4.27
+aiofiles==24.1.0
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+
+# Local ASR + Voiceprint
+torch==2.6.0
+torchaudio==2.6.0
+funasr>=1.3.0
+modelscope>=1.20.0
+soundfile>=0.12.0
+librosa>=0.10.0
+scikit-learn>=1.0.0,<1.8
+# wespeaker 只有 GitHub 源，服务器不能翻墙的话二选一:
+#
+# 方案A — 取消注释下面这行（走 GitHub 代理 ghproxy）:
+# wespeaker @ git+https://ghproxy.com/https://github.com/wenet-e2e/wespeaker.git
+#
+# 方案B — 手动安装（在本地机下载后传到服务器）:
+#   1. git clone https://github.com/wenet-e2e/wespeaker.git
+#   2. tar czf wespeaker.tar.gz wespeaker/
+#   3. 上传到服务器后: pip install wespeaker.tar.gz
+#   4. 注释掉上面 ghproxy 那行
